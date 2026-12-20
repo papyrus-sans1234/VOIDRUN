@@ -1,0 +1,277 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #080914;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel {
+  background: #101526dd;
+  border: 1px solid #59658b;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+#stats {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 210px;
+}
+
+#health, #xp {
+  height: 12px;
+  background: #30374a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+#healthFill {
+  height: 100%;
+  width: 100%;
+  background: #ed496e;
+}
+
+#xpFill {
+  height: 100%;
+  width: 0%;
+  background: #45caff;
+}
+
+.statline {
+  margin-top: 8px;
+}
+
+#wave {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  text-align: right;
+}
+
+#center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+#cross {
+  font-size: 25px;
+  text-shadow: 0 0 10px white;
+}
+
+#message {
+  font-size: 12px;
+  color: #b8c9ff;
+  margin-top: 10px;
+}
+
+#bottom {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+button {
+  pointer-events: auto;
+  background: #27365c;
+  color: white;
+  border: 1px solid #829bdc;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #607fcb;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: #050713ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  text-align: center;
+  padding: 20px;
+}
+
+#box {
+  max-width: 650px;
+  width: 100%;
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 65px);
+  letter-spacing: 5px;
+  color: #83dfff;
+  text-shadow: 0 0 25px #277bff;
+}
+
+h2 {
+  color: #8cdbff;
+}
+
+p {
+  color: #bdc7e3;
+  line-height: 1.6;
+}
+
+#startButton {
+  background: #245a9a;
+  padding: 16px 35px;
+  font-size: 18px;
+}
+
+.upgrade {
+  display: inline-block;
+  width: 170px;
+  vertical-align: top;
+  margin: 8px;
+  padding: 12px;
+  background: #151f38;
+  border: 1px solid #657da9;
+  border-radius: 12px;
+}
+
+.upgrade button {
+  width: 100%;
+}
+
+#bossbar {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, 80vw);
+  display: none;
+  text-align: center;
+}
+
+#bossTrack {
+  background: #333;
+  height: 10px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+#bossFill {
+  height: 100%;
+  background: #ff365c;
+  width: 100%;
+  border-radius: 8px;
+}
+
+#toast {
+  position: absolute;
+  top: 35%;
+  width: 100%;
+  text-align: center;
+  font-size: 25px;
+  color: #a9e9ff;
+  text-shadow: 0 0 15px #00aaff;
+}
+
+#mobile {
+  display: none;
+  position: fixed;
+  bottom: 90px;
+  left: 20px;
+  z-index: 4;
+}
+
+#mobile button {
+  width: 48px;
+  height: 48px;
+  margin: 3px;
+  padding: 0;
+  font-size: 16px;
+  touch-action: none;
+}
+
+#gameMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: #050713eF;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.menuBox {
+  width: min(450px, 100%);
+  background: #101526;
+  border: 1px solid #657da9;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+}
+
+.inventoryItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  background: #1a2742;
+  border: 1px solid #3d527c;
+  border-radius: 8px;
+  padding: 13px;
+  margin: 8px 0;
+  text-align: left;
+}
+
+.inventoryItem b {
+  color: #83dfff;
+}
+
+@media(max-width:700px) {
+  #stats {
+    width: 165px;
+    font-size: 12px;
+  }
+
+  #mobile {
+    display: block;
+  }
+
+  #bottom {
+    bottom: 10px;
+  }
+
+  #bottom button {
+    padding: 9px;
+    font-size: 11px;
+  }
+}
+
+/* REMOVE BLUE MOBILE TAP FLASH */
+* {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+}
