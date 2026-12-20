@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>VOIDRUN: FRACTURED REALITY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="hud">
+  <div id="stats" class="panel">
+    <b>VOIDRUNNER</b><br>
+    HP: <span id="hp">100</span>/<span id="maxhp">100</span>
+    <div id="health"><div id="healthFill"></div></div>
+    LEVEL <span id="level">1</span>
+    <div id="xp"><div id="xpFill"></div></div>
+    <div class="statline">SHARDS: <span id="shards">0</span></div>
+  </div>
+
+  <div id="wave" class="panel">
+    <b>FRACTURE ZONE</b><br>
+    WAVE <span id="waveNum">1</span><br>
+    ENEMIES: <span id="enemyNum">0</span>
+  </div>
+
+  <div id="bossbar">
+    <b id="bossName">FRACTURE GUARDIAN</b>
+    <div id="bossTrack"><div id="bossFill"></div></div>
+  </div>
+
+  <div id="center">
+    <div id="cross">+</div>
+    <div id="message">CLICK TO ENTER THE DIMENSION</div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="bottom">
+    <button data-action="interact">INTERACT [Z]</button>
+    <button data-action="shoot">SHOOT [E]</button>
+    <button data-action="menu">MENU [C]</button>
+  </div>
+</div>
+
+<div id="mobile">
+  <div><button data-key="w">W</button></div>
+  <div>
+    <button data-key="a">A</button>
+    <button data-key="s">S</button>
+    <button data-key="d">D</button>
+  </div>
+  <div>
+    <button data-action="interact">Z</button>
+    <button data-action="shoot">E</button>
+    <button data-action="jump">↑</button>
+  </div>
+  <div>
+    <button data-action="menu">C</button>
+    <button data-action="cancel">X</button>
+  </div>
+</div>
+
+<div id="overlay">
+  <div id="box">
+    <h1>VOIDRUN</h1>
+    <h2>FRACTURED REALITY</h2>
+
+    <p>
+      Reality is collapsing.<br>
+      The fractures are spreading.<br>
+      Something is waiting beyond them.
+    </p>
+
+    <p>Explore. Fight. Collect energy. Evolve. Survive.</p>
+
+    <p>
+      WASD: Move · Mouse: Look<br>
+      E: Shoot · Z / Enter: Interact<br>
+      X: Cancel · C: Menu · SPACE: Jump
+    </p>
+
+    <button id="startButton">ENTER THE VOID</button>
+  </div>
+</div>
+
+<div id="gameMenu">
+  <div class="menuBox">
+    <h1>VOID MENU</h1>
+    <h2>INVENTORY</h2>
+
+    <div class="inventoryItem">
+      <span>VOID PISTOL</span>
+      <b>EQUIPPED</b>
+    </div>
+
+    <div class="inventoryItem">
+      <span>ENERGY SHARDS</span>
+      <b id="menuShards">0</b>
+    </div>
+
+    <div class="inventoryItem">
+      <span>LEVEL</span>
+      <b id="menuLevel">1</b>
+    </div>
+
+    <div class="inventoryItem">
+      <span>AMMUNITION</span>
+      <b>INFINITE</b>
+    </div>
+
+    <p>Press C or X to close.</p>
+    <button id="closeMenu">CLOSE</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+<script src="soundtrack.js"></script>
+<script src="updates.js"></script>
+<script src="cheat-codes.js"></script>
+<script src="menu.js"></script>
+<script src="fun.js"></script>
+<script src="start-menu.js"></script>
+<script src="save-manager.js"></script>
+<script src="mobile-controls.js"></script>
+<script src="startup-anim.js"></script>
+
+<!-- VOIDRUN LANDSCAPE REQUEST -->
+<script>
+(() => {
+    const startButton = document.getElementById("startButton");
+
+    if (!startButton) return;
+
+    startButton.addEventListener("click", async () => {
+        try {
+            if (screen.orientation &&
+                typeof screen.orientation.lock === "function") {
+                await screen.orientation.lock("landscape");
+                console.log("VOIDRUN: Landscape orientation locked.");
+            }
+        } catch (error) {
+            console.log("VOIDRUN: Landscape lock unavailable.", error);
+        }
+    });
+})();
+</script>
+
+</body>
+</html>
